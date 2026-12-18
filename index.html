@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#c4d8ea" />
+    <link rel="icon" href="data:," />
+    <title>东北育才 · 浑南校区</title>
+    <style>*{box-sizing:border-box}body{background:linear-gradient(#88b6dc,#f7e9d7 62%,#bbc391);margin:0;overflow:hidden}#world{cursor:grab;outline:none;width:100vw;height:100dvh;display:block}#world:not([data-ready])+#radar{visibility:hidden}#radar{--player-y:74%;--width:clamp(156px, min(15.8vw, 28.1vh), 354px);width:var(--width);aspect-ratio:16/9;pointer-events:none;color:#fff;font-family:Arial,sans-serif;font-weight:600;font-size:calc(var(--width) * .043);filter:drop-shadow(0 1px 3px #1618233b);position:fixed;bottom:5.1vh;left:3.05vw}#map{opacity:.79;background:#899594;border:1px solid #fff5;border-radius:4.8%/8.5%;width:100%;height:100%;display:block;box-shadow:0 1px 4px #12141c2b}#player,#north,#origin{background:#17161bef;border-radius:50%;place-items:center;display:grid;position:absolute;transform:translate(-50%,-50%);box-shadow:0 0 2px #0c081966}#player{aspect-ratio:1;width:6.65%;left:50%;top:var(--player-y)}#player:after{content:"";clip-path:polygon(50% 0%,100% 100%,50% 75%,0% 100%);background:#fffdf7;width:55%;height:54%;transform:translateY(-8%)}#north{aspect-ratio:1;z-index:3;width:5.3%;font-size:.84em;font-weight:700}#origin{aspect-ratio:1;z-index:2;background:#ff78ad;border:1.5px solid #512a42;width:5%}#origin[hidden]{display:none}#readout{letter-spacing:-.02em;text-shadow:0 0 2px #16141d,0 1px 2px #100f16b0;-webkit-text-stroke:.8px #0009;paint-order:stroke fill;font-size:1.16em;position:absolute;top:6.6%;left:4.2%}#issue{text-align:center;color:#253648;margin:0;font:16px/1.7 system-ui;position:fixed;top:50%;left:50%;transform:translate(-50%,-50%)}</style>
+    <script type="module" crossorigin src="./assets/c-bRoksK05gvSoOz93TDm98Nsd1BwtOAnQUtJzR88H1RA.js"></script>
+  <meta name="neyc-manifest" content="c-dgmbFeIVspncyx78HWwyinyddKpKuw_mWGkDJKKEoB8.json">
+  </head>
+  <body>
+    <canvas
+      id="world"
+      aria-label="浑南校园。点击进入，用 WASD 移动，双击空格飞行，滚轮调速，Esc 释放鼠标。"
+    ></canvas>
+    <aside id="radar" aria-label="校园小地图。北向标沿边移动，粉色圆点标记出发位置">
+      <canvas id="map" width="640" height="360"></canvas>
+      <span id="readout"></span>
+      <span id="north">N</span>
+      <span id="origin" hidden></span>
+      <span id="player"></span>
+    </aside>
+  </body>
+</html>
