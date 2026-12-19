@@ -6,15 +6,15 @@
     <meta name="theme-color" content="#101119" />
     <link rel="icon" href="data:," />
     <title>东北育才 · 浑南校区</title>
-    <script type="module" crossorigin src="./assets/index-Bi52qopv.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-CZGXlRwm.css">
-  <meta name="neyc-release" content="v2026.12.19.3">
-  <meta name="neyc-manifest" content="c-iFygXtNwUSh0WTe8Y0N1Bp-FI6BToc4ZyE2rTQc6ip0.json">
+    <script type="module" crossorigin src="./assets/index-u1vFPsKE.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-pfpuPl_F.css">
+  <meta name="neyc-release" content="v2026.12.19.4">
+  <meta name="neyc-manifest" content="c-NkySPGu0Eehha5gqIV1hjWZ52VjXFALD2L9U7yHlAlU.json">
   </head>
   <body>
     <canvas
       id="world"
-      aria-label="浑南校园。点击进入，用 WASD 移动，双击空格飞行，滚轮调速，R 灵魂出窍，T 设置，Esc 释放鼠标，P 特性开关，M 调试。"
+      aria-label="浑南校园。点击进入，用 WASD 移动，双击空格飞行，滚轮调速，R 灵魂出窍，T 设置，Esc 释放鼠标，P 特性开关，M 反馈。"
     ></canvas>
     <aside id="radar" aria-label="校园小地图。北向标沿边移动，粉色圆点标记南门或自由镜头的返回位置">
       <canvas id="map" width="640" height="360"></canvas>
@@ -29,21 +29,27 @@
       <div id="pin" aria-hidden="true" hidden></div>
       <div id="guide" class="panel">
         <div>
-          <strong>用</strong> <kbd class="single">W</kbd><kbd class="single">A</kbd
-          ><kbd class="single">S</kbd><kbd class="single">D</kbd> 移动，按住 <kbd>Ctrl</kbd> 疾跑。
+          <strong>用</strong>
+          <span class="keys"
+            ><kbd class="single">W</kbd><kbd class="single">A</kbd><kbd class="single">S</kbd
+            ><kbd class="single">D</kbd></span
+          >
+          <span>移动，按住</span> <kbd>Ctrl</kbd> <span>疾跑。</span>
         </div>
-        <div><strong>双击</strong> <kbd>空格</kbd> 切换飞行，<strong>滚轮</strong>调速。</div>
+        <div>
+          <strong>双击</strong> <kbd>空格</kbd> <span>切换飞行，<strong>滚轮</strong>调速。</span>
+        </div>
       </div>
       <div id="notice" class="panel" role="status" hidden></div>
       <nav id="dock" aria-label="漫游操作">
         <button
           id="mark-mode"
           type="button"
-          title="点击物体，标记位置或回到已存视角"
+          title="点击物体，记录位置和视角"
           aria-keyshortcuts="M"
           aria-pressed="false"
         >
-          调试 <kbd>M</kbd>
+          反馈 <kbd>M</kbd>
         </button>
         <button
           id="clip-mode"
@@ -72,10 +78,10 @@
           </svg>
         </button>
       </nav>
-      <aside id="inspect" class="panel" aria-label="场景标记" hidden>
+      <aside id="inspect" class="panel" aria-label="场景反馈" hidden>
         <header>
-          <strong>场景调试</strong>
-          <button id="close-mark" type="button" aria-label="退出标记" title="退出标记 · Esc">
+          <strong>场景反馈</strong>
+          <button id="close-mark" type="button" aria-label="退出反馈" title="退出反馈 · Esc">
             <svg viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5" /></svg>
           </button>
         </header>
@@ -88,20 +94,27 @@
             id="note"
             rows="3"
             maxlength="600"
-            aria-label="修改说明"
-            placeholder="这里要怎么改？可留空"
+            aria-label="反馈内容"
+            placeholder="补充说明（选填）"
           ></textarea>
           <footer>
             <button id="delete-mark" type="button" hidden>删除</button>
-            <button id="copy-mark" type="button">复制给 Codex</button>
-            <button id="save-mark" type="submit">保存标记</button>
+            <button id="copy-mark" type="button">复制本条</button>
+            <button id="save-mark" type="submit">保存反馈</button>
           </footer>
           <p id="destination" class="muted"></p>
         </form>
-        <details id="saved" hidden>
-          <summary></summary>
-          <div id="mark-list"></div>
-        </details>
+        <section id="feedback-list" hidden>
+          <button id="copy-all" type="button">复制全部</button>
+          <details id="saved">
+            <summary></summary>
+            <div id="mark-list"></div>
+          </details>
+        </section>
+        <div id="copy-fallback" hidden>
+          <label for="feedback-text">请选中下方内容复制</label>
+          <textarea id="feedback-text" rows="5" readonly></textarea>
+        </div>
       </aside>
     </div>
     <dialog id="graphics" aria-labelledby="settings-title">
