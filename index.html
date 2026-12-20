@@ -2,16 +2,16 @@
 <html lang="zh-CN">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
     <meta name="theme-color" content="#101119" />
     <link rel="icon" href="data:," />
     <title>NEYCOL</title>
     <meta name="application-name" content="NEYCOL" />
     <meta property="og:title" content="NEYC Online" />
-    <script type="module" crossorigin src="./assets/index-YWagxOmN.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/zstddec-wYK-w3gD.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-DUe2UiWJ.css">
-  <meta name="neyc-release" content="v2026.12.20.5">
+    <script type="module" crossorigin src="./assets/index-DL15WRxd.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/zstddec-H1UeRmxs.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-yrL8ap7C.css">
+  <meta name="neyc-release" content="v2026.12.20.6">
   <meta name="neyc-manifest" content="c-C7GzhBEnZH3dbi1672GKL-WECd-SkqVEHFpAjTkT4IQ.json">
   </head>
   <body>
@@ -44,6 +44,46 @@
         </div>
       </div>
       <div id="notice" class="panel" role="status" hidden></div>
+      <div id="touch">
+        <div id="touch-guide">左手摇杆移动，向前推到底疾跑<br />滑动画面转向，双击跳跃切换飞行</div>
+        <div id="touch-bar">
+          <div id="pace" role="group" aria-label="移动速度">
+            <button type="button" id="slower" aria-label="减速">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14" /></svg>
+            </button>
+            <button type="button" id="speed" title="恢复原速" aria-label="恢复原速">1×</button>
+            <button type="button" id="faster" aria-label="加速">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14" /></svg>
+            </button>
+          </div>
+          <button
+            type="button"
+            id="menu"
+            aria-label="漫游菜单"
+            aria-controls="dock"
+            aria-expanded="false"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" /></svg>
+          </button>
+        </div>
+        <div id="stick" aria-label="移动摇杆" role="group">
+          <svg viewBox="0 0 100 100" aria-hidden="true">
+            <path d="m45 11 5-4 5 4M45 17l5-4 5 4" />
+            <path d="m11 46-4 4 4 4M89 46l4 4-4 4M46 89l4 4 4-4" />
+          </svg>
+          <i></i>
+        </div>
+        <div id="vertical">
+          <button id="jump" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 15 7-7 7 7" /></svg>
+            <span>跳跃</span>
+          </button>
+          <button id="descend" type="button" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 9 7 7 7-7" /></svg>
+            下降
+          </button>
+        </div>
+      </div>
       <nav id="dock" aria-label="漫游操作">
         <button
           id="mark-mode"
@@ -72,6 +112,7 @@
         >
           设置 <kbd>T</kbd>
         </button>
+        <button type="button" id="home">回南门</button>
         <button id="resume" type="button" title="点击画面进入漫游">
           <span>进入漫游</span>
           <svg class="mouse" viewBox="0 0 24 28" aria-hidden="true">
