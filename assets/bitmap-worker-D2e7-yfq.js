@@ -1,0 +1,1 @@
+self.onmessage=async({data:[e,t]})=>{try{let n=await createImageBitmap(e,t);self.postMessage(n,[n])}catch(e){self.postMessage({error:e.message})}};
