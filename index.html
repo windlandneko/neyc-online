@@ -8,16 +8,17 @@
     <title>NEYCOL</title>
     <meta name="application-name" content="NEYCOL" />
     <meta property="og:title" content="NEYC Online" />
-    <script type="module" crossorigin src="./assets/index-CnXpPTNS.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/zstddec-Cf3orsGt.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-yrL8ap7C.css">
-  <meta name="neyc-release" content="v2026.12.21.5">
-  <meta name="neyc-manifest" content="c-hxlGPk-4FjATpmLnqGzoUuzdu79U9vRCEWlv4Pw2H6E.json">
+    <script type="module" crossorigin src="./assets/index-QqbcF6b-.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/zstddec-Jg6zSXiL.js">
+    <link rel="modulepreload" crossorigin href="./assets/preload-helper-R788qrqa.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-CuWuVFum.css">
+  <meta name="neyc-release" content="v2026.12.23.1">
+  <meta name="neyc-manifest" content="c-4_d9vBlYOzZIO6g2awt3rsh5LY78PEZWAryBEU7Qkfg.json">
   </head>
   <body>
     <canvas
       id="world"
-      aria-label="NEYC Online。点击进入，用 WASD 移动，双击空格飞行，滚轮调速，R 灵魂出窍，T 设置，Esc 释放鼠标，P 特性开关，M 反馈。"
+      aria-label="NEYC Online。点击进入，WASD 移动，双击空格飞行，Esc 打开菜单。"
     ></canvas>
     <aside id="radar" aria-label="校园小地图。北向标沿边移动，粉色圆点标记南门或自由镜头的返回位置">
       <canvas id="map" width="640" height="360"></canvas>
@@ -29,40 +30,41 @@
     </aside>
     <p id="refresh" role="status" hidden>校园已更新 · 按 Esc 原地刷新</p>
     <div id="tools">
+      <div id="names"></div>
       <div id="pin" aria-hidden="true" hidden></div>
-      <div id="guide" class="panel">
-        <div>
-          <strong>用</strong>
-          <span class="keys"
-            ><kbd class="single">W</kbd><kbd class="single">A</kbd><kbd class="single">S</kbd
-            ><kbd class="single">D</kbd></span
-          >
-          <span>移动，按住</span> <kbd>Ctrl</kbd> <span>疾跑。</span>
-        </div>
-        <div>
-          <strong>双击</strong> <kbd>空格</kbd> <span>切换飞行，<strong>滚轮</strong>调速。</span>
-        </div>
+      <div id="guide">
+        <p>
+          <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 移动，右键疾跑，按住
+          <kbd id="slow-key">Shift</kbd> <span id="slow-action">潜行</span>
+        </p>
+        <p>双击 <kbd>空格</kbd> 飞行，<kbd>Shift</kbd> 下降</p>
+        <p><kbd>Esc</kbd> 打开菜单</p>
       </div>
-      <div id="notice" class="panel" role="status" hidden></div>
+      <div id="prompts" role="group" aria-label="可用操作"></div>
+      <div id="paused" hidden>
+        <svg viewBox="0 0 24 28" aria-hidden="true">
+          <rect x="3" y="1" width="18" height="26" rx="9" />
+          <path d="M12 1v12M3 13h18" />
+          <path class="button" d="M4.6 11.4V10A7.4 7.4 0 0 1 10.4 2.8v8.6Z" />
+        </svg>
+        <strong>点击继续</strong>
+        <span><kbd>Esc</kbd> 菜单</span>
+      </div>
       <div id="touch">
-        <div id="touch-guide">左手摇杆移动，向前推到底疾跑<br />滑动画面转向，双击跳跃切换飞行</div>
+        <div id="touch-guide">
+          左手摇杆移动，轻推慢走，向前推到底疾跑<br />滑动画面转向，双击跳跃切换飞行
+        </div>
         <div id="touch-bar">
-          <div id="pace" role="group" aria-label="移动速度">
-            <button type="button" id="slower" aria-label="减速">
+          <div id="lens" role="group" aria-label="镜头缩放">
+            <button type="button" id="zoom-out" aria-label="缩小">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14" /></svg>
             </button>
-            <button type="button" id="speed" title="恢复原速" aria-label="恢复原速">1×</button>
-            <button type="button" id="faster" aria-label="加速">
+            <button type="button" id="zoom" title="恢复原视野" aria-label="恢复原视野">1×</button>
+            <button type="button" id="zoom-in" aria-label="放大">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14" /></svg>
             </button>
           </div>
-          <button
-            type="button"
-            id="menu"
-            aria-label="漫游菜单"
-            aria-controls="dock"
-            aria-expanded="false"
-          >
+          <button type="button" id="open-menu" aria-label="菜单" aria-controls="menu">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" /></svg>
           </button>
         </div>
@@ -80,49 +82,11 @@
           </button>
           <button id="descend" type="button" hidden>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 9 7 7 7-7" /></svg>
-            下降
+            <span>下降</span>
           </button>
         </div>
       </div>
-      <nav id="dock" aria-label="漫游操作">
-        <button
-          id="mark-mode"
-          type="button"
-          title="点击物体，记录位置和视角"
-          aria-keyshortcuts="M"
-          aria-pressed="false"
-        >
-          反馈 <kbd>M</kbd>
-        </button>
-        <button
-          id="clip-mode"
-          type="button"
-          title="进入自由镜头，再按 R 回到原位"
-          aria-keyshortcuts="R"
-          aria-pressed="false"
-        >
-          <span>灵魂出窍</span> <kbd>R</kbd>
-        </button>
-        <button
-          id="settings-mode"
-          type="button"
-          title="画面设置 · T"
-          aria-keyshortcuts="T"
-          aria-haspopup="dialog"
-        >
-          设置 <kbd>T</kbd>
-        </button>
-        <button type="button" id="home">回南门</button>
-        <button id="resume" type="button" title="点击画面进入漫游">
-          <span>进入漫游</span>
-          <svg class="mouse" viewBox="0 0 24 28" aria-hidden="true">
-            <rect x="3" y="1" width="18" height="26" rx="8.5" />
-            <path d="M12 1v12M3 13h18" fill="none" />
-            <path d="M5 11.1V9.5A6.6 6.6 0 0 1 10 3v8.1Z" fill="#16151a" stroke="none" />
-          </svg>
-        </button>
-      </nav>
-      <aside id="inspect" class="panel" aria-label="场景反馈" hidden>
+      <aside id="inspect" aria-label="场景反馈" hidden>
         <header>
           <strong>场景反馈</strong>
           <button id="close-mark" type="button" aria-label="退出反馈" title="退出反馈 · Esc">
@@ -161,32 +125,68 @@
         </div>
       </aside>
     </div>
-    <dialog id="graphics" aria-labelledby="settings-title">
+    <div id="menu" role="dialog" aria-label="菜单" hidden>
       <header>
-        <nav id="settings-title" aria-label="设置分类">
-          <button type="button" aria-controls="quality" aria-keyshortcuts="T">画面设置</button>
-          <button type="button" aria-controls="versions" aria-keyshortcuts="P">特性开关</button>
+        <strong>NEYC Online</strong>
+        <nav role="tablist" aria-label="菜单分页">
+          <kbd>Q</kbd>
+          <button type="button" role="tab" data-page="map">地图</button>
+          <button type="button" role="tab" data-page="online">联机</button>
+          <button type="button" role="tab" data-page="characters">人物</button>
+          <button type="button" role="tab" data-page="settings">设置</button>
+          <button type="button" role="tab" data-page="keys">快捷键</button>
+          <kbd>E</kbd>
         </nav>
-        <div class="exit">
-          <kbd>Esc</kbd> 关闭
-          <button class="close" type="button" aria-label="关闭设置" title="关闭 · Esc">
-            <svg
-              viewBox="0 0 20 20"
-              width="18"
-              height="18"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2.2"
-              stroke-linecap="round"
-              aria-hidden="true"
-            >
-              <path d="M4 4L16 16M4 16L16 4" />
-            </svg>
-          </button>
-        </div>
+        <div id="me"><span></span></div>
+        <button type="button" id="close-menu" aria-label="关闭菜单">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5" /></svg>
+        </button>
       </header>
-      <div id="quality"></div>
-      <div id="versions" hidden></div>
-    </dialog>
+      <section id="map-page" hidden>
+        <canvas id="atlas" aria-label="校园地图。拖动平移，滚轮缩放，点击地名选择地点"></canvas>
+        <div id="places"></div>
+        <article id="place" hidden>
+          <h2></h2>
+          <p></p>
+          <button type="button">传送 <kbd>↵</kbd></button>
+        </article>
+      </section>
+      <section id="online-page" class="list" hidden></section>
+      <section id="characters-page" hidden>
+        <div id="stage"></div>
+        <div id="identity">
+          <h2></h2>
+          <p></p>
+          <div id="acts"></div>
+        </div>
+        <div id="drawer">
+          <button type="button" id="fold" aria-label="收起人物列表" aria-expanded="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+          </button>
+          <div id="shelf">
+            <div id="kinds" role="tablist" aria-label="人物分类"></div>
+            <button type="button" class="turn" data-turn="-1" aria-label="上一页">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7" /></svg>
+            </button>
+            <button type="button" class="turn" data-turn="1" aria-label="下一页">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7" /></svg>
+            </button>
+          </div>
+          <div id="faces"></div>
+        </div>
+        <input
+          id="model-file"
+          type="file"
+          multiple
+          accept=".glb,.gltf,.vrm,.zip,.mcpack,.json,.png,.bin,.webp,.jpg,.jpeg,.ysm"
+          hidden
+        />
+      </section>
+      <section id="settings-page" class="list" hidden></section>
+      <section id="keys-page" class="list" hidden></section>
+      <footer id="hints"></footer>
+    </div>
+    <div id="feed" role="status"></div>
+    <div id="curtain" aria-hidden="true"></div>
   </body>
 </html>
