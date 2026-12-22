@@ -1,1 +1,1 @@
-{"version": 1, "include": ["/room", "/__characters", "/__characters/*"], "exclude": []}
+{"version": 1, "include": ["/room", "/__characters/skin/*"], "exclude": []}
