@@ -1,0 +1,1 @@
+export{n as meshData}from"./geometry-CFZKCtI-.js";

@@ -8,18 +8,16 @@
     <title>NEYCOL</title>
     <meta name="application-name" content="NEYCOL" />
     <meta property="og:title" content="NEYC Online" />
-    <script type="module" crossorigin src="./assets/index-CeKUcnrw.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/zstddec-Jg6zSXiL.js">
+    <script type="module" crossorigin src="./assets/index-Czpo5d7f.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/progress-BPv8corl.js">
+    <link rel="modulepreload" crossorigin href="./assets/zstddec-Z8qnrh-7.js">
     <link rel="modulepreload" crossorigin href="./assets/preload-helper-R788qrqa.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-DjjQW3Ep.css">
-  <meta name="neyc-release" content="v2026.12.24.1">
-  <meta name="neyc-manifest" content="c-MJmit4YIUoSIRs5sheEB6ZHrqTDOxic6pdj_FMLDQHk.json">
+    <link rel="stylesheet" crossorigin href="./assets/index-B9CLz4kq.css">
+  <meta name="neyc-release" content="v2026.12.24.2">
+  <meta name="neyc-manifest" content="c-NXM3XejKwOcxKq5HCs_mBEWvPGYA653J3Cc5iBdKEw8.json">
   </head>
   <body>
-    <canvas
-      id="world"
-      aria-label="NEYC Online。点击进入，WASD 移动，双击空格飞行，Esc 打开菜单。"
-    ></canvas>
+    <canvas id="world" aria-label="NEYC Online。点击进入校园。" aria-describedby="guide"></canvas>
     <aside id="radar" aria-label="校园小地图。北向标沿边移动，粉色圆点标记南门或自由镜头的返回位置">
       <canvas id="map" width="640" height="360"></canvas>
       <span id="readout"></span>
@@ -28,17 +26,20 @@
       <span id="player"></span>
       <span id="fps">— FPS</span>
     </aside>
-    <p id="refresh" role="status" hidden>校园已更新 · 按 Esc 原地刷新</p>
+    <p id="refresh" role="status" hidden>校园已更新 · 按 Tab 原地刷新</p>
     <div id="tools">
       <div id="names"></div>
       <div id="pin" aria-hidden="true" hidden></div>
       <div id="guide">
         <p>
-          <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 移动，右键疾跑，按住
-          <kbd id="slow-key">Shift</kbd> <span id="slow-action">潜行</span>
+          <kbd data-binding="forward"></kbd><kbd data-binding="left"></kbd
+          ><kbd data-binding="back"></kbd><kbd data-binding="right"></kbd> 移动，<kbd
+            data-binding="sprint"
+          ></kbd>
+          疾跑，按住 <kbd id="slow-key"></kbd> <span id="slow-action"></span>
         </p>
-        <p>双击 <kbd>空格</kbd> 飞行，<kbd>Shift</kbd> 下降</p>
-        <p><kbd>Esc</kbd> 打开菜单</p>
+        <p>双击 <kbd data-binding="jump"></kbd> 飞行，<kbd data-binding="down"></kbd> 下降</p>
+        <p><kbd data-binding="menu"></kbd> 打开菜单</p>
       </div>
       <div id="prompts" role="group" aria-label="可用操作"></div>
       <div id="paused" hidden>
@@ -48,7 +49,6 @@
           <path class="button" d="M4.6 11.4V10A7.4 7.4 0 0 1 10.4 2.8v8.6Z" />
         </svg>
         <strong>点击继续</strong>
-        <span><kbd>Esc</kbd> 菜单</span>
       </div>
       <div id="touch">
         <div id="touch-guide">
@@ -128,14 +128,14 @@
     <div id="menu" role="dialog" aria-label="菜单" hidden>
       <header>
         <strong>NEYC Online</strong>
-        <nav role="tablist" aria-label="菜单分页">
-          <kbd>Q</kbd>
-          <button type="button" role="tab" data-page="map">地图</button>
-          <button type="button" role="tab" data-page="online">联机</button>
-          <button type="button" role="tab" data-page="characters">人物</button>
-          <button type="button" role="tab" data-page="settings">设置</button>
-          <button type="button" role="tab" data-page="keys">快捷键</button>
-          <kbd>E</kbd>
+        <nav aria-label="菜单分页">
+          <div role="tablist" aria-label="菜单页">
+            <button type="button" role="tab" data-page="map">地图</button>
+            <button type="button" role="tab" data-page="online">联机</button>
+            <button type="button" role="tab" data-page="characters">人物</button>
+            <button type="button" role="tab" data-page="settings">设置</button>
+            <button type="button" role="tab" data-page="keys">快捷键</button>
+          </div>
         </nav>
         <div id="me"><span></span></div>
         <button type="button" id="close-menu" aria-label="关闭菜单">
@@ -148,7 +148,7 @@
         <article id="place" hidden>
           <h2></h2>
           <p></p>
-          <button type="button">传送 <kbd>↵</kbd></button>
+          <button type="button">传送 <kbd data-binding="travel"></kbd></button>
         </article>
       </section>
       <section id="online-page" class="list" hidden></section>
