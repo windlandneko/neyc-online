@@ -1,0 +1,1 @@
+export{n as meshData}from"./geometry-C7BX3W4b.js";

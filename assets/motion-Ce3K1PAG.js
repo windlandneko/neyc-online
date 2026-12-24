@@ -1,0 +1,1 @@
+export{n as actionName}from"./motion-DcoxkExd.js";
