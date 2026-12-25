@@ -319,6 +319,8 @@ struct Scene {
   quality:vec2f, // 档位、内部倍率
   nearDepthRange:f32, // 近景日影光向纵深（米）
   treeWind:vec3f, // 风强、当前和上一帧树木风动时间
+  clearingAt:vec4f, // 俯视时要看清的场地：中心、长轴方向
+  clearing:vec4f, // 半长、半宽、地面高度、是否启用
 }
 @group(0) @binding(0) var<uniform> scene:Scene;
 // 投影抖动会把当前矩阵的 X、Y 行沿 W 行平移。相机的朝向不影响这两个量。
@@ -500,7 +502,24 @@ fn treePart(batch:u32,index:u32,lo:f32,hi:f32){
   emit(batch,index,band);
 }
 
-fn treeCoverage(index:u32,level:Level,fraction:f32,shadow:bool){
+// 俯视踢球时，挡在镜头和球场之间的树淡出。把树干上几处沿视线投到地面，看离场地还有几个冠幅。
+fn unveiled(b:vec4f,crown:f32)->f32{
+  if(scene.clearing.w==0.){return 1.;}
+  let axis=scene.clearingAt.zw;
+  let eye=scene.eye.xyz-vec3f(scene.clearingAt.xy,scene.clearing.z);
+  let tree=b.xyz-vec3f(scene.clearingAt.xy,scene.clearing.z);
+  var gap=1.;
+  for(var i=-2;i<=2;i++){
+    let height=tree.z+f32(i)*.4*b.w;
+    let t=eye.z/max(eye.z-height,1.);
+    let p=mix(eye.xy,tree.xy,t);
+    let past=max(abs(vec2f(dot(p,axis),dot(p,vec2f(-axis.y,axis.x))))-scene.clearing.xy,vec2f(0.));
+    gap=min(gap,length(past)/(crown*t));
+  }
+  return smoothstep(.5,1.,gap);
+}
+
+fn treeCoverage(index:u32,level:Level,fraction:f32,shadow:bool,keep:f32){
   let screenHeight=select(scene.screen.y/scene.quality.y,scene.previous[1].x,shadow);
   if(fraction*screenHeight<2.){return;}
   let height=fraction*scene.detail.y/plantBias();
@@ -514,11 +533,11 @@ fn treeCoverage(index:u32,level:Level,fraction:f32,shadow:bool){
       if(shadow){emit(row.y,index,0.);return;}
       let width=bitcast<f32>(row.w);
       let end=mix(lower,upper,width);
-      if(height>=end){emit(row.x,index,0.);return;}
+      if(height>=end){treePart(row.x,index,0.,keep);return;}
       start=smoothstep(lower,end,height);
-      treePart(row.x,index,0.,start);
+      treePart(row.x,index,0.,min(start,keep));
       if(i+1u<last){
-        treePart(levels[i+1u].x,index,start,1.);
+        treePart(levels[i+1u].x,index,start,keep);
         return;
       }
       break;
@@ -543,10 +562,10 @@ fn treeCoverage(index:u32,level:Level,fraction:f32,shadow:bool){
     }
     let split=mix(start,1.,share);
     let pixels=u32(clamp(round(fraction*scene.screen.y),1.,255.));
-    treePart(level.farShadow,index|(pixels<<22u),split,1.);
-    treePart(levels[last].x,index,start,split);
+    treePart(level.farShadow,index|(pixels<<22u),split,keep);
+    treePart(levels[last].x,index,start,min(split,keep));
   }else{
-    treePart(levels[last].x,index,start,1.);
+    treePart(levels[last].x,index,start,keep);
   }
 }
 
@@ -647,7 +666,7 @@ fn instance(i:u32,primary:bool){
     if(level.kind==TREE){
       let view=scene.previous[0];
       let height=level.feature.x*length(model[2].xyz)*view.w;
-      treeCoverage(i,level,height/distance(b.xyz,view.xyz),true);
+      treeCoverage(i,level,height/distance(b.xyz,view.xyz),true,1.);
       return;
     }
     var idShadow=select(level.nearShadow,level.farShadow,scene.eye.w==2.);
@@ -685,9 +704,14 @@ fn instance(i:u32,primary:bool){
     grassCoverage(source,level,height,spacing);
     return;
   }
+  var keep=1.;
+  if(level.kind==TREE || level.kind==CANOPY){
+    keep=unveiled(b,.5*length(level.extent.xy)*length(model[0].xyz));
+    if(keep==0.){return;}
+  }
   if(level.kind==TREE){
     let height=level.feature.x*length(model[2].xyz);
-    treeCoverage(i,level,height*scene.screen.w/(scene.screen.y*distance(b.xyz,scene.eye.xyz)),false);
+    treeCoverage(i,level,height*scene.screen.w/(scene.screen.y*distance(b.xyz,scene.eye.xyz)),false,keep);
     return;
   }
   if(level.batch[0]==0u){emit(batch,source,0.);return;}
