@@ -8,13 +8,13 @@
     <title>NEYCOL</title>
     <meta name="application-name" content="NEYCOL" />
     <meta property="og:title" content="NEYC Online" />
-    <script type="module" crossorigin src="./assets/index-BOVP3X6b.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/progress-BPv8corl.js">
+    <script type="module" crossorigin src="./assets/index-Bay1bXuM.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/progress-YJgw9IWw.js">
     <link rel="modulepreload" crossorigin href="./assets/zstddec-Z8qnrh-7.js">
     <link rel="modulepreload" crossorigin href="./assets/preload-helper-R788qrqa.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-B9CLz4kq.css">
-  <meta name="neyc-release" content="v2026.12.24.3">
-  <meta name="neyc-manifest" content="c-xbwlfP4sEAVvs5BF6b1zOw8xBol6klF46Puf3Lb3LhM.json">
+    <link rel="stylesheet" crossorigin href="./assets/index-DrW65Bm6.css">
+  <meta name="neyc-release" content="v2026.12.25.1">
+  <meta name="neyc-manifest" content="c-lWnF1GGWI7gQ0NS6hWf-eGuWXOhlEk5a95aJR1_0nes.json">
   </head>
   <body>
     <canvas id="world" aria-label="NEYC Online。点击进入校园。" aria-describedby="guide"></canvas>
@@ -33,13 +33,9 @@
       <div id="guide">
         <p>
           <kbd data-binding="forward"></kbd><kbd data-binding="left"></kbd
-          ><kbd data-binding="back"></kbd><kbd data-binding="right"></kbd> 移动，<kbd
-            data-binding="sprint"
-          ></kbd>
-          疾跑，按住 <kbd id="slow-key"></kbd> <span id="slow-action"></span>
+          ><kbd data-binding="back"></kbd><kbd data-binding="right"></kbd> 移动
         </p>
-        <p>双击 <kbd data-binding="jump"></kbd> 飞行，<kbd data-binding="down"></kbd> 下降</p>
-        <p><kbd data-binding="menu"></kbd> 打开菜单</p>
+        <p><kbd data-binding="menu"></kbd> 查看快捷键</p>
       </div>
       <div id="prompts" role="group" aria-label="可用操作"></div>
       <div id="paused" hidden>
@@ -49,6 +45,7 @@
           <path class="button" d="M4.6 11.4V10A7.4 7.4 0 0 1 10.4 2.8v8.6Z" />
         </svg>
         <strong>点击继续</strong>
+        <p><kbd data-binding="menu"></kbd> 打开菜单</p>
       </div>
       <div id="touch">
         <div id="touch-guide">
@@ -64,6 +61,12 @@
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14" /></svg>
             </button>
           </div>
+          <button type="button" id="person" aria-label="切换人称">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="8" r="3.6" />
+              <path d="M4 15.5c0 2.2 3.6 4 8 4s8-1.8 8-4M20 15.5l-2.6 1.4M20 15.5l1.4 2.6" />
+            </svg>
+          </button>
           <button type="button" id="open-menu" aria-label="菜单" aria-controls="menu">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" /></svg>
           </button>

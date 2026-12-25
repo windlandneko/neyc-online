@@ -3,6 +3,8 @@ export default {
   fetch(request, env) {
     const url = new URL(request.url)
     const origin = request.headers.get('Origin')
+    // 布告栏的海报也给 GitHub 站用。
+    if (url.pathname.startsWith('/board/')) return env.CAMPUS.fetch(request)
     if ((origin && origin !== url.origin) || request.headers.get('Sec-Fetch-Site') === 'cross-site')
       return new Response(null, { status: 403 })
     if (url.pathname === '/room' && !origin) return new Response(null, { status: 403 })
