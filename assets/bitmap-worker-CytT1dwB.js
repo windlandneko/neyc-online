@@ -1,0 +1,1 @@
+self.onmessage=async({data:[e,t]})=>{try{let n=await createImageBitmap(e,t);if(!t.resizeWidth&&(t.scale<1||n.width%4||n.height%4)){let e=e=>4*Math.max(1,Math.round(e*t.scale/4)),r=await createImageBitmap(n,{...t,resizeWidth:e(n.width),resizeHeight:e(n.height)});n.close(),n=r}self.postMessage(n,[n])}catch(e){self.postMessage({error:e.message})}};
