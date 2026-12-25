@@ -8,12 +8,12 @@
     <title>NEYCOL</title>
     <meta name="application-name" content="NEYCOL" />
     <meta property="og:title" content="NEYC Online" />
-    <script type="module" crossorigin src="./assets/index-B2u5b_92.js"></script>
+    <script type="module" crossorigin src="./assets/index-DuE3uwPM.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/progress-YJgw9IWw.js">
     <link rel="modulepreload" crossorigin href="./assets/zstddec-Z8qnrh-7.js">
     <link rel="modulepreload" crossorigin href="./assets/preload-helper-R788qrqa.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-DrW65Bm6.css">
-  <meta name="neyc-release" content="v2026.12.25.2">
+    <link rel="stylesheet" crossorigin href="./assets/index-Dms6TEKu.css">
+  <meta name="neyc-release" content="v2026.12.25.4">
   <meta name="neyc-manifest" content="c-lWnF1GGWI7gQ0NS6hWf-eGuWXOhlEk5a95aJR1_0nes.json">
   </head>
   <body>
@@ -24,7 +24,18 @@
       <span id="north">N</span>
       <span id="origin" hidden></span>
       <span id="player"></span>
-      <span id="fps">— FPS</span>
+      <div id="meters">
+        <span id="fps">— FPS</span>
+        <span id="ping" hidden>
+          <svg viewBox="0 0 15 11" aria-label="网络延迟">
+            <path d="M1.5 11V8.5" />
+            <path d="M5.5 11V6" />
+            <path d="M9.5 11V3.5" />
+            <path d="M13.5 11V1" />
+          </svg>
+          <span></span>
+        </span>
+      </div>
     </aside>
     <p id="refresh" role="status" hidden>校园已更新 · 按 Tab 原地刷新</p>
     <div id="tools">
@@ -36,6 +47,10 @@
           ><kbd data-binding="back"></kbd><kbd data-binding="right"></kbd> 移动
         </p>
         <p><kbd data-binding="menu"></kbd> 查看快捷键</p>
+      </div>
+      <div id="chat">
+        <ol role="log"></ol>
+        <input type="text" autocomplete="off" aria-label="聊天" />
       </div>
       <div id="prompts" role="group" aria-label="可用操作"></div>
       <div id="paused" hidden>
@@ -66,6 +81,9 @@
               <circle cx="12" cy="8" r="3.6" />
               <path d="M4 15.5c0 2.2 3.6 4 8 4s8-1.8 8-4M20 15.5l-2.6 1.4M20 15.5l1.4 2.6" />
             </svg>
+          </button>
+          <button type="button" id="talk" aria-label="聊天">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-4 4v-4H4z" /></svg>
           </button>
           <button type="button" id="open-menu" aria-label="菜单" aria-controls="menu">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" /></svg>
